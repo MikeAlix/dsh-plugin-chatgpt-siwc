@@ -1,10 +1,14 @@
 # ChatGPT для DeepSeek Harness
 
-Плагин позволяет пользоваться моделями из подписки ChatGPT в DeepSeek Harness (DSH). Поддерживает текст, изображения, вызовы инструментов, несколько аккаунтов и просмотр оставшихся лимитов.
+[![Версия 0.9.12](https://img.shields.io/badge/version-0.9.12-2563eb)](https://github.com/MikeAlix/dsh-plugin-chatgpt-siwc/releases/tag/ru-0.9.12)
+![DSH от 0.2.1-rc.3](https://img.shields.io/badge/DSH-0.2.1--rc.3%2B-475569)
+[![Лицензия MIT](https://img.shields.io/badge/license-MIT-16803c)](LICENSE)
 
-**Версия:** 0.9.12 · **Требуется:** DSH 0.2.1-rc.3 или новее · **Лицензия:** [MIT](LICENSE)
+Войдите через ChatGPT в DeepSeek Harness (DSH), чтобы работать с текстом и изображениями и вызывать инструменты. Плагин позволяет переключаться между аккаунтами и проверять оставшиеся лимиты.
 
-Это [форк оригинального плагина](https://github.com/Fanch-hui/dsh-plugin-chatgpt-siwc) с русским и английским переводами. Исходный китайский интерфейс тоже доступен. Язык можно сменить в настройках без перезагрузки.
+В этом форке [оригинального плагина](https://github.com/Fanch-hui/dsh-plugin-chatgpt-siwc) к китайскому интерфейсу добавлены русский и английский. Язык можно сменить в настройках без перезагрузки.
+
+**[Установка](#установка)** · [Первый запуск](#первый-запуск) · [Решение проблем](#если-что-то-не-работает) · [Конфиденциальность](PRIVACY.md)
 
 ## Установка
 
@@ -127,6 +131,10 @@ npm pack
 - [Сборка и выпуск версий](RELEASING.md)
 - [Исходный код форка](https://github.com/MikeAlix/dsh-plugin-chatgpt-siwc)
 - [Документация OpenAI по входу через ChatGPT](https://developers.openai.com/siwc/token-sharing-open-source/sign-in)
+
+## Лицензия
+
+Плагин распространяется по [лицензии MIT](LICENSE).
 
 Это независимый плагин для DSH. Названия ChatGPT, OpenAI и DeepSeek принадлежат соответствующим правообладателям.
 
