@@ -1,5 +1,8 @@
 node_modules/
-lib/
+/lib/*
+!/lib/**/
+!/lib/**/*.js
+!/lib/**/*.d.ts
 *.tgz
 .DS_Store
 AGENTS.md

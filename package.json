@@ -1,12 +1,11 @@
 {
   "name": "dsh-plugin-chatgpt-siwc",
-  "version": "0.9.11",
+  "version": "0.9.12",
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts tests/*.test.mjs",
     "build": "tsc -p tsconfig.build.json && node scripts/build-client.mjs",
-    "prepack": "npm run build && node scripts/check-package.mjs",
     "check:release": "npm run build && node scripts/check-package.mjs",
     "prepare:public": "npm run build && node scripts/prepare-public.mjs",
     "publish:source": "npm run build && node scripts/prepare-public.mjs --push",
