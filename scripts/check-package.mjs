@@ -4,8 +4,9 @@ import { dirname, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const packageFiles = ['lib', 'cordis.patch.yml', 'README.md', 'PRIVACY.md', 'RELEASING.md', 'LICENSE']
+const packageFiles = ['lib', 'locale', 'cordis.patch.yml', 'README.md', 'PRIVACY.md', 'RELEASING.md', 'LICENSE']
 const requiredFiles = ['package.json', 'cordis.patch.yml', 'README.md', 'PRIVACY.md', 'RELEASING.md', 'LICENSE',
+  'locale/en.json', 'locale/ru.json', 'locale/zh.json',
   'lib/index.js', 'lib/index.d.ts', 'lib/client.js', 'lib/remote.js', 'lib/remote.d.ts']
 const forbiddenPath = /(?:^|\/)(?:\.env(?:\..*)?|\.npmrc|\.credentials[^/]*|auth\.json|AGENTS\.md|chatgpt-siwc-[^/]*\.json|[^/]*\.(?:pem|key|tgz|log|map))$/i
 const privateDirectory = /(?:^|\/)(?:\.git|\.dsh|\.release|node_modules|chatgpt-siwc-codex-quota(?:-accounts)?)(?:\/|$)/i

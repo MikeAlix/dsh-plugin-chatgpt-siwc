@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "连接 ChatGPT",
+    "description": "通过 ChatGPT 登录，在 DeepSeek Harness 中使用订阅计划提供的模型、切换账号并查看额度。模型访问权限及用量限制由 OpenAI 决定。"
+  }
+}

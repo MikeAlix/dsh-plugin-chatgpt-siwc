@@ -1,5 +1,30 @@
 # DSH ChatGPT SIWC
 
+## Русский
+
+Форк [Fanch-hui/dsh-plugin-chatgpt-siwc](https://github.com/Fanch-hui/dsh-plugin-chatgpt-siwc) с русским, английским и китайским интерфейсом. Плагин подключает модели вашего тарифа ChatGPT к DeepSeek Harness через официальный вход. Доступность моделей и лимиты зависят от аккаунта OpenAI.
+
+**Установка форка** (Node.js 22+, DSH 0.2.1-rc.3+): выполните команды ниже и добавьте собранную папку через «Плагины → Добавить плагин». Имя пакета совпадает с оригиналом: не устанавливайте обе версии одновременно. Установка по имени из npm даст оригинал, а не форк.
+
+**Язык плагина** — вверху настроек. В автоматическом режиме используется язык страницы, затем браузера, для остальных языков — английский. Выбор сохраняется в браузере. Войдите через ChatGPT и обновите список моделей. Проверка соединения расходует небольшую часть квоты.
+
+## English
+
+This fork adds Russian and English to the original Chinese interface. Use the official ChatGPT sign-in to access models included in your plan. OpenAI controls model availability and limits.
+
+**Install this fork** (Node.js 22+, DSH 0.2.1-rc.3+): run the commands below, then select the built folder under **Plugins → Add plugin**. The npm package name still resolves to upstream. Do not install both versions together.
+
+```sh
+git clone https://github.com/MikeAlix/dsh-plugin-chatgpt-siwc.git
+cd dsh-plugin-chatgpt-siwc
+npm ci
+npm run build
+```
+
+Choose **Plugin language** at the top of settings. Automatic mode uses the page language, then the browser language, with English as the fallback. The selection is saved in this browser. Sign in with ChatGPT and refresh the model list. Connection probes consume a small amount of quota.
+
+## 中文 · 原版说明
+
 通过官方 **Sign in with ChatGPT** 授权，将 ChatGPT 计划接入 DeepSeek Harness。支持文字、图片、工具调用、多账号及订阅额度展示。
 
 **当前版本：0.9.11** · 支持 DSH `0.2.1-rc.3` 及以上 · MIT

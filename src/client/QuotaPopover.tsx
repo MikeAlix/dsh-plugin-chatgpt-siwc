@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@deepseek-ai/dsh-client-ui-primitives'
+import { tr } from '../i18n.js'
 
 export function QuotaPopover({remaining, children}: {remaining?: number; children: ReactNode}) {
   const anchorRef = useRef<HTMLButtonElement>(null)
@@ -44,7 +45,7 @@ export function QuotaPopover({remaining, children}: {remaining?: number; childre
     if (!pinned) timer.current = setTimeout(close, 160)
   }
   return <>
-    <Button ref={anchorRef} type="button" size="sm" variant="ghost" aria-label="查看额度"
+    <Button ref={anchorRef} type="button" size="sm" variant="ghost" aria-label={tr('查看额度', 'View quota', 'Посмотреть лимиты')}
       aria-expanded={open} aria-controls={id} aria-describedby={open ? id : undefined}
       onMouseEnter={() => { clearTimeout(timer.current); timer.current = setTimeout(() => { setOpen(true) }, 180) }}
       onMouseLeave={leave}

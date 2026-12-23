@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-const workflow = readFileSync(new URL('../.github/workflows/release.yml', import.meta.url), 'utf8')
+const workflow = readFileSync(new URL('../.github/workflows/release.yml', import.meta.url), 'utf8').replaceAll('\r\n', '\n')
 
 test('artifact upload includes the hidden output directory but only audited tarballs', () => {
   const upload = workflow.split('- name: Preserve the audited package')[1]?.split('\n  publish:')[0]

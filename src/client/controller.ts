@@ -1,6 +1,7 @@
 import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
 import type { SiwcStatus, CacheSettings, ContextWindowSetting, QuotaLinkSetting } from '../api/types.js'
 import type { DiagnosticsFilter, DiagnosticsSnapshot } from '../diagnostics/types.js'
+import { tr } from '../i18n.js'
 
 export interface RemoteFace {
   queryDiagnostics(filter: DiagnosticsFilter): Promise<RemoteResult<DiagnosticsSnapshot>>
@@ -104,7 +105,7 @@ export class SiwcController {
         this.update({...this.snapshot, status: result.value, pending: undefined})
       } else this.update({...this.snapshot, pending: undefined, error: result.error.message})
     } catch {
-      if (!this.disposed) this.update({...this.snapshot, pending: undefined, error: '连接 DSH 服务失败，请重试。'})
+      if (!this.disposed) this.update({...this.snapshot, pending: undefined, error: tr('连接 DSH 服务失败，请重试。', 'Could not connect to the DSH service. Try again.', 'Не удалось подключиться к службе DSH. Повторите попытку.')})
     }
     this.schedulePoll()
   }
@@ -124,7 +125,7 @@ export class SiwcController {
         else this.update({...this.snapshot, [errorField[action]]: result.error.message})
       } catch {
         if (!this.disposed && generation === this.mutationGeneration) {
-          this.update({...this.snapshot, [errorField[action]]: '连接 DSH 服务失败，请重试。'})
+          this.update({...this.snapshot, [errorField[action]]: tr('连接 DSH 服务失败，请重试。', 'Could not connect to the DSH service. Try again.', 'Не удалось подключиться к службе DSH. Повторите попытку.')})
         }
       } finally {
         this.reads.delete(action)
@@ -211,15 +212,15 @@ export class SiwcController {
 
   private invoke(action: StatusAction, value?: string | boolean | ContextWindowSetting | QuotaLinkSetting | CacheSettings): Promise<RemoteResult<SiwcStatus>> {
     if (action === 'setContextWindow') {
-      if (!value || typeof value !== 'object' || !('contextWindow' in value)) throw new Error('上下文窗口设置格式错误。')
+      if (!value || typeof value !== 'object' || !('contextWindow' in value)) throw new Error(tr('上下文窗口设置格式错误。', 'Invalid context window setting format.', 'Неверный формат настройки окна контекста.'))
       return this.remote.setContextWindow(value)
     }
     if (action === 'setCacheSettings') {
-      if (!value || typeof value !== 'object') throw new Error('缓存增强设置格式错误。')
+      if (!value || typeof value !== 'object') throw new Error(tr('缓存增强设置格式错误。', 'Invalid cache enhancement settings format.', 'Неверный формат дополнительных настроек кеша.'))
       return this.remote.setCacheSettings(value as CacheSettings)
     }
     if (action === 'linkCodexQuota') {
-      if (!value || typeof value !== 'object' || !('sourceKey' in value)) throw new Error('额度关联格式错误。')
+      if (!value || typeof value !== 'object' || !('sourceKey' in value)) throw new Error(tr('额度关联格式错误。', 'Invalid quota link format.', 'Неверный формат привязки квоты.'))
       return this.remote.linkCodexQuota(value)
     }
     if (action === 'setBackgroundAllowed') return this.remote[action](value === true)

@@ -78,6 +78,7 @@
       "default": "./lib/index.js"
     },
     "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
     "./remote": {
       "types": "./lib/remote.d.ts",
       "default": "./lib/remote.js"
@@ -85,6 +86,7 @@
   },
   "files": [
     "lib",
+    "locale",
     "cordis.patch.yml",
     "README.md",
     "PRIVACY.md",
@@ -113,11 +115,11 @@
   "description": "ChatGPT plan connection for DeepSeek Harness through official Sign in with ChatGPT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Fanch-hui/dsh-plugin-chatgpt-siwc.git"
+    "url": "git+https://github.com/MikeAlix/dsh-plugin-chatgpt-siwc.git"
   },
-  "homepage": "https://github.com/Fanch-hui/dsh-plugin-chatgpt-siwc#readme",
+  "homepage": "https://github.com/MikeAlix/dsh-plugin-chatgpt-siwc#readme",
   "bugs": {
-    "url": "https://github.com/Fanch-hui/dsh-plugin-chatgpt-siwc/issues"
+    "url": "https://github.com/MikeAlix/dsh-plugin-chatgpt-siwc/issues"
   },
   "license": "MIT"
 }

@@ -4,11 +4,12 @@ import { inspectFiles, privacyFindings, validateManifest, validatePackagePaths }
 
 const manifest = {
   name: 'dsh-plugin-chatgpt-siwc', version: '1.2.3',
-  files: ['lib', 'cordis.patch.yml', 'README.md', 'PRIVACY.md', 'RELEASING.md', 'LICENSE'],
+  files: ['lib', 'locale', 'cordis.patch.yml', 'README.md', 'PRIVACY.md', 'RELEASING.md', 'LICENSE'],
   publishConfig: { registry: 'https://registry.npmjs.org/', access: 'public', tag: 'latest' },
   scripts: { prepack: 'npm run build' },
 }
 const runtimeFiles = ['package.json', 'cordis.patch.yml', 'README.md', 'PRIVACY.md', 'RELEASING.md', 'LICENSE',
+  'locale/en.json', 'locale/ru.json', 'locale/zh.json',
   'lib/index.js', 'lib/index.d.ts', 'lib/client.js', 'lib/remote.js', 'lib/remote.d.ts']
 
 test('stable releases require exact version tags and the public npm channel', () => {
